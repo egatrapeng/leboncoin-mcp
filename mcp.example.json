@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "leboncoin": {
+      "command": "docker",
+      "args": [
+        "run",
+        "--rm",
+        "-i",
+        "--init",
+        "--read-only",
+        "--tmpfs",
+        "/tmp:rw,noexec,nosuid,size=32m",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--pids-limit=64",
+        "--memory=256m",
+        "--cpus=0.5",
+        "--network=leboncoin-egress",
+        "egatrap/leboncoin-mcp:local"
+      ]
+    }
+  }
+}
